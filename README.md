@@ -1,4 +1,6 @@
-# IFRS 9 / Basel Educational Portfolio Engine
+# CreditRisk Portfolio Intelligence
+
+## IFRS 9 / Basel Educational Portfolio Engine
 
 An interview-ready, production-style educational Python project for 10,000 deterministic synthetic UK-style residential mortgage exposures. It contains **illustrative accounting ECL, simplified regulatory-capital formulas and model monitoring**. It is 100% synthetic and uses fixed seeds.
 
@@ -108,7 +110,10 @@ No physical person, customer, property, bank or real institution is represented.
 - `src/basel_irb.py`: simplified residential-mortgage ASRF capital proxy.
 - `src/monitoring_drift.py`: PSI/CSI, KS, AUC/Gini, Brier and calibration evidence.
 - `src/pipeline.py`: reproducible end-to-end CSV/HTML pipeline.
-- `app.py`: three-tab Streamlit dashboard.
+- `app.py`: stable Streamlit entry point.
+- `credit_risk_app.py`: CreditRisk Portfolio Intelligence presentation layer and dashboard navigation.
+- `src/dashboard_analytics.py`: reusable stage, grade, reconciliation and portfolio-filter aggregations.
+- `src/reporting.py`: CSV metadata and Excel workbook export helpers.
 - `config.yaml`: seeds, staging, scenarios, macro, LGD and Basel assumptions.
 - `tests/`: unit and end-to-end pytest coverage.
 
@@ -192,9 +197,13 @@ Running `python -m src.pipeline` creates the following artifacts:
 
 ## How to interpret the dashboard
 
-The Streamlit application has three tabs:
+The Streamlit application provides eight sidebar sections:
 
-### 1. IFRS 9 staging
+### 1. Executive Overview
+
+Review total EAD, weighted IFRS 9 ECL, coverage, Basel RWA and capital, account count and Stage 1–3 exposure shares.
+
+### 2. IFRS 9 staging
 
 Review:
 
@@ -205,7 +214,11 @@ Review:
 
 A larger weighted ECL can result from weaker PIT PD, greater lifetime horizon, higher LGD, lower discounting or a larger Downside weight. It should be interpreted alongside EAD and stage migration rather than as a stand-alone profit or loss forecast.
 
-### 2. Grade-level IFRS 9 ECL versus Basel
+### 3. Economic Scenario Analysis
+
+Review Base, Upside, Downside and weighted ECL, stage-level scenario ECL and downside-weight sensitivity. Scenario weights must remain non-negative and sum to 100%; the existing macroeconomic assumptions are unchanged.
+
+### 4. Credit Grade Analysis
 
 Compare grade aggregates for:
 
@@ -216,7 +229,11 @@ Compare grade aggregates for:
 
 These are different concepts. IFRS 9 ECL is a weighted accounting allowance across future scenarios and relevant stages. Basel expected loss and capital are regulatory measures based on TTC PD, downturn LGD and the ASRF formula. A high ECL does not automatically imply the same amount of capital or RWA.
 
-### 3. Monitoring
+### 5. Basel IRB Capital
+
+Review RWA, capital requirement, average risk weight, TTC PD and downturn LGD. Grade charts and a detailed grade table show the educational ASRF proxy.
+
+### 6. Model Monitoring
 
 Interpret PSI status by the implemented thresholds:
 
@@ -224,7 +241,15 @@ Interpret PSI status by the implemented thresholds:
 - **Amber:** PSI from 0.10 to 0.25 inclusive;
 - **Red:** PSI above 0.25.
 
-CSI is a per-feature stability measure. KS shows the maximum empirical distribution separation but does not by itself explain whether predictions remain accurate. AUC/Gini assess ranking discrimination. Brier score and observed-to-expected rates assess probability calibration. The same model can have good AUC but poor calibration, or good calibration with weak discrimination.
+CSI is a per-feature stability measure. KS shows the maximum empirical distribution separation but does not by itself explain whether predictions remain accurate. AUC/Gini assess ranking discrimination. Brier score and observed-to-expected rates assess probability calibration. The monitoring snapshot is simulated drift, not genuine out-of-time evidence.
+
+### 7. Portfolio Explorer
+
+Filter the synthetic portfolio by grade, stage, LTV band, region, PIT PD and EAD. KPIs, summary charts and the paginated loan table update from the same filtered DataFrame.
+
+### 8. Reports & Downloads
+
+Download portfolio, IFRS 9, scenario, grade/Basel and monitoring CSV reports. An Excel workbook provides separate analysis sheets plus reporting date and methodology metadata.
 
 ## How to reproduce and compare runs
 
