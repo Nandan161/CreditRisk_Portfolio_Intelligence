@@ -1,0 +1,117 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Synthetic Monitoring Report</title>
+<style>body{font-family:Segoe UI,Arial;margin:40px;color:#1f2937}.table{border-collapse:collapse}th,td{border:1px solid #d1d5db;padding:6px}th{background:#e5e7eb}.cards{display:flex;gap:20px}.card{border:1px solid #d1d5db;padding:15px;border-radius:8px}</style></head><body>
+<h1>Illustrative Baseline vs Drifted Monitoring</h1><p>100% synthetic educational evidence. Not regulatory or audit approved.</p>
+<div class="cards"><div class="card"><b>AUC</b><br>0.7316</div><div class="card"><b>Gini</b><br>0.4632</div><div class="card"><b>Brier</b><br>0.0487</div></div>
+<h3>Feature PSI</h3><svg width="700" height="240" viewBox="0 0 700 240"><text x="0" y="42" font-size="12">ltv</text><rect x="150" y="30" width="520.0" height="18" fill="#2563eb"/><text x="660" y="43" font-size="12">0.1872</text><text x="0" y="70" font-size="12">ead</text><rect x="150" y="58" width="26.2" height="18" fill="#2563eb"/><text x="680" y="71" font-size="12">0.0095</text><text x="0" y="98" font-size="12">pit_pd</text><rect x="150" y="86" width="257.3" height="18" fill="#2563eb"/><text x="680" y="99" font-size="12">0.0926</text></svg><h3>Observed / Expected Defaults</h3><svg width="700" height="240" viewBox="0 0 700 240"><text x="0" y="42" font-size="12">A</text><rect x="150" y="30" width="321.6" height="18" fill="#dc2626"/><text x="680" y="43" font-size="12">0.5333</text><text x="0" y="70" font-size="12">B</text><rect x="150" y="58" width="304.1" height="18" fill="#dc2626"/><text x="680" y="71" font-size="12">0.5043</text><text x="0" y="98" font-size="12">C</text><rect x="150" y="86" width="426.1" height="18" fill="#dc2626"/><text x="680" y="99" font-size="12">0.7067</text><text x="0" y="126" font-size="12">D</text><rect x="150" y="114" width="480.3" height="18" fill="#dc2626"/><text x="680" y="127" font-size="12">0.7966</text><text x="0" y="154" font-size="12">E</text><rect x="150" y="142" width="499.1" height="18" fill="#dc2626"/><text x="680" y="155" font-size="12">0.8278</text><text x="0" y="182" font-size="12">F</text><rect x="150" y="170" width="520.0" height="18" fill="#dc2626"/><text x="660" y="183" font-size="12">0.8624</text></svg><h2>Shift metrics</h2><table border="1" class="dataframe table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>feature</th>
+      <th>psi</th>
+      <th>csi</th>
+      <th>status</th>
+      <th>ks_statistic</th>
+      <th>baseline_mean</th>
+      <th>drifted_mean</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ltv</td>
+      <td>0.187228</td>
+      <td>0.3540</td>
+      <td>Amber</td>
+      <td>0.1800</td>
+      <td>71.841710</td>
+      <td>77.763517</td>
+    </tr>
+    <tr>
+      <td>ead</td>
+      <td>0.009451</td>
+      <td>0.0776</td>
+      <td>Green</td>
+      <td>0.0422</td>
+      <td>230049.788853</td>
+      <td>239280.248030</td>
+    </tr>
+    <tr>
+      <td>pit_pd</td>
+      <td>0.092632</td>
+      <td>0.2546</td>
+      <td>Green</td>
+      <td>0.1277</td>
+      <td>0.066463</td>
+      <td>0.082336</td>
+    </tr>
+  </tbody>
+</table><h2>Calibration</h2><table border="1" class="dataframe table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>credit_grade</th>
+      <th>n_loans</th>
+      <th>observed_defaults</th>
+      <th>expected_defaults</th>
+      <th>observed_to_expected</th>
+      <th>average_predicted_pd</th>
+      <th>binomial_p_value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>A</td>
+      <td>5500</td>
+      <td>132</td>
+      <td>247.5079</td>
+      <td>0.5333</td>
+      <td>0.0450</td>
+      <td>0.0000</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>2000</td>
+      <td>93</td>
+      <td>184.4051</td>
+      <td>0.5043</td>
+      <td>0.0922</td>
+      <td>0.0000</td>
+    </tr>
+    <tr>
+      <td>C</td>
+      <td>1300</td>
+      <td>116</td>
+      <td>164.1399</td>
+      <td>0.7067</td>
+      <td>0.1263</td>
+      <td>0.0000</td>
+    </tr>
+    <tr>
+      <td>D</td>
+      <td>700</td>
+      <td>91</td>
+      <td>114.2419</td>
+      <td>0.7966</td>
+      <td>0.1632</td>
+      <td>0.0172</td>
+    </tr>
+    <tr>
+      <td>E</td>
+      <td>350</td>
+      <td>60</td>
+      <td>72.4834</td>
+      <td>0.8278</td>
+      <td>0.2071</td>
+      <td>0.1091</td>
+    </tr>
+    <tr>
+      <td>F</td>
+      <td>150</td>
+      <td>35</td>
+      <td>40.5860</td>
+      <td>0.8624</td>
+      <td>0.2706</td>
+      <td>0.3508</td>
+    </tr>
+  </tbody>
+</table>
+<p><b>Interpretation:</b> AUC/Gini measure discrimination; Brier and observed-to-expected analysis address calibration. PSI thresholds are Green &lt;0.10, Amber 0.10–0.25, and Red &gt;0.25.</p>
+<p><b>Caveat:</b> Grade binomial p-values use average grade PD and are only an approximation for heterogeneous loan PDs. Prefer Poisson-binomial or approved portfolio backtesting in production. These are simplified illustrative macro, LGD and term assumptions.</p>
+</body></html>
